@@ -1,12 +1,12 @@
 {
-  "name": "portfolio-mcp",
+  "name": "threefortune-mcp",
   "version": "0.1.0",
-  "description": "MCP server bridging StockLens and 星読みAI to Claude. Day 1 ships 星読みAI tools (四柱推命 / 九星気学 / 紫微斗数 / cross).",
+  "description": "MCP server that exposes the 星読みAI three-fortune logic (四柱推命 / 九星気学 / 紫微斗数 + cross analysis) as MCP tools.",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "bin": {
-    "portfolio-mcp": "./dist/index.js"
+    "threefortune-mcp": "./dist/index.js"
   },
   "scripts": {
     "dev": "tsx src/index.ts",

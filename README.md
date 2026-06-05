@@ -1,6 +1,6 @@
-# portfolio-mcp
+# threefortune-mcp
 
-> 個人開発の作品（StockLens / 星読みAI）の機能を MCP として Claude から呼び出せるようにするサーバー。Day 1 は星読みAI の占術ツールを公開しました。
+> 東洋占術 3 種（四柱推命・九星気学・紫微斗数 + 三術クロス分析）を Claude から呼び出せるようにする MCP サーバー。生年月日と性別を渡すと、命式やスコアを構造化データで返します。
 
 [![Tech: TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6)](https://www.typescriptlang.org/)
 [![Tech: MCP SDK](https://img.shields.io/badge/MCP-SDK-1.18-blue)](https://github.com/modelcontextprotocol/typescript-sdk)
@@ -26,12 +26,12 @@
 
 ## どんなアプリか
 
-**MCP（Model Context Protocol）サーバー** です。Claude（Claude Code 等）に対して、私が個人開発している作品の機能を「ツール」として提供します。
+**MCP（Model Context Protocol）サーバー** です。Claude（Claude Code 等）に対して、東洋占術 3 種の計算機能を「ツール」として提供します。
 
 - **星読みAI**（[URA-H/hoshi-yomi-ai](https://github.com/URA-H/hoshi-yomi-ai)）の占術ロジック（四柱推命・九星気学・紫微斗数・三術クロス分析）を MCP ツール化
-- StockLens のロジックは Day 2 で追加予定
+- Claude が生年月日を受け取ったその場で命式を立てて、構造化データで返す
 
-ねらいは、**個人開発した小さなドメイン特化ロジックを Claude から再利用できる形に整える** こと。Claude にユーザーの生年月日を伝えたら、その場で命式を立てて構造化データを返す、という体験を作るための土台です。
+ねらいは、**個人開発したドメイン特化ロジックを Claude から再利用できる形に整える** ことです。星読みAI の Web アプリ単体で完結していた占術機能を、Claude を含む他のクライアントからも呼べる形に展開します。
 
 ---
 
@@ -72,7 +72,7 @@
                    └───────────┬───────────┘
                                │ stdio (JSON-RPC)
                    ┌───────────▼───────────┐
-                   │  portfolio-mcp         │
+                   │  threefortune-mcp         │
                    │                        │
                    │  tools:                │
                    │   - hoshiyomi_full_reading
@@ -126,8 +126,8 @@ ESM のモジュール解決でつまずきがちな相対 import を避ける�
 ### セットアップ
 
 ```bash
-git clone https://github.com/URA-H/portfolio-mcp.git
-cd portfolio-mcp
+git clone https://github.com/URA-H/threefortune-mcp.git
+cd threefortune-mcp
 pnpm install
 pnpm build
 ```
@@ -147,7 +147,7 @@ JSON-RPC リクエストを stdin に流すと反応します。実利用は Cla
 ## Claude Code への登録
 
 ```bash
-claude mcp add portfolio-mcp -- node /absolute/path/to/portfolio-mcp/dist/index.js
+claude mcp add threefortune-mcp -- node /absolute/path/to/threefortune-mcp/dist/index.js
 ```
 
 登録後は Claude Code 内で `/mcp` で接続状態を確認できます。
@@ -175,9 +175,11 @@ pnpm inspect       # MCP Inspector で対話的に検査
 
 ## 今後の予定
 
-- **Day 2**: StockLens のロジック（CAN SLIM 銘柄スコア / 売却シグナル6ルール）を MCP ツールとして追加
-- **Day 3 以降**: 他の作品が増えるたびに同じ要領でツール追加
+- 命盤の可視化（ASCII 表現や SVG）を返すツールの追加
+- 相性鑑定（2 人分の入力を取って三術で比較）ツールの追加
 - 必要なら HTTP transport 対応（現状は stdio のみ）
+
+> StockLens（株式分析）の MCP 化は別リポジトリ（`stocklens-mcp` 予定）で扱います。本リポジトリは占術専用とします。
 
 ---
 

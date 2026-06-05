@@ -1,8 +1,9 @@
 /**
- * portfolio-mcp
+ * threefortune-mcp
  *
- * Bridges StockLens and 星読みAI to Claude via MCP.
- * Day 1: 星読みAI tools only (StockLens coming Day 2).
+ * Exposes the 星読みAI three-fortune logic
+ * (四柱推命 / 九星気学 / 紫微斗数 + cross analysis)
+ * as MCP tools so Claude can compute readings directly.
  */
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -11,7 +12,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { registerHoshiyomiTools } from "./tools/hoshiyomi.js";
 
 const server = new McpServer({
-  name: "portfolio-mcp",
+  name: "threefortune-mcp",
   version: "0.1.0",
 });
 
